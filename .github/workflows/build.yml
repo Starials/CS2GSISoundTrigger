@@ -26,7 +26,10 @@ jobs:
       - name: Publish
         run: dotnet publish CS2GSISoundTrigger.App/CS2GSISoundTrigger.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 
-      - name: Upload artifact
+      - name: List publish output
+        run: dir publish
+
+      - name: Upload artifact (exe only)
         uses: actions/upload-artifact@v4
         with:
           name: CS2GSISoundTrigger-win64
