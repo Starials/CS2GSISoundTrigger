@@ -1,0 +1,69 @@
+<Window x:Class="CS2GSISoundTrigger.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置" Height="300" Width="450"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="设置" FontWeight="Bold" FontSize="15" Margin="0,0,0,12"/>
+
+        <!-- Port -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="监听端口：" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding GsiPort, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+        </Grid>
+
+        <!-- Master Volume -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="主音量：" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Slider Width="180" Minimum="0" Maximum="2" SmallChange="0.05" LargeChange="0.1"
+                        Value="{Binding MasterVolume, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="{Binding MasterVolume, StringFormat={}{0:P0}}"
+                           Width="50" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Shortcut -->
+        <Grid Grid.Row="3" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="启停快捷键：" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <TextBox Text="{Binding ToggleShortcut, UpdateSourceTrigger=PropertyChanged}"
+                         Width="140" VerticalAlignment="Center"/>
+                <TextBlock Margin="6,0,0,0" FontSize="12" Foreground="#888" VerticalAlignment="Center"
+                           Text="如 Ctrl+Shift+F9"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="保存" Style="{StaticResource PrimaryButton}" Width="80"
+                    Click="BtnSave_Click"/>
+            <Button Content="取消" Width="80" Margin="8,0,0,0"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

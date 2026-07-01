@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CS2GSISoundTrigger.App/CS2GSISoundTrigger.App.csproj" />
+  <Project Path="CS2GSISoundTrigger.Core/CS2GSISoundTrigger.Core.csproj" />
+</Solution>

@@ -1,0 +1,34 @@
+## Build outputs
+bin/
+obj/
+publish/
+*.pdb
+*.exe
+*.dll
+
+## NuGet
+*.nupkg
+packages/
+
+## IDE
+.vs/
+.vscode/
+*.suo
+*.user
+
+## WorkBuddy project data
+.workbuddy/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Project-specific (runtime-generated, do not commit)
+appsettings.json
+mappings.json
+*.zip
+
+## Personal sound files (keep directory, exclude mp3/wav)
+sounds/*.mp3
+sounds/*.wav
+sounds/*.py
