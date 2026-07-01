@@ -46,4 +46,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: CS2GSISoundTrigger.App.exe
-          generate_release_notes: true
+          body: "CS2 GSI Sound Trigger — 基于 CS2 Game State Integration 的游戏事件音效触发工具。50+ GSI 事件、连杀递进、ZIP 导出导入。VAC Safe。开箱即用。"
