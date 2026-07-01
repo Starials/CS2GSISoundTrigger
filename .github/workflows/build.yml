@@ -6,6 +6,9 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -33,17 +36,9 @@ jobs:
           name: CS2GSISoundTrigger-win64
           path: publish/CS2GSISoundTrigger.App.exe
 
-  release:
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: CS2GSISoundTrigger-win64
-
-      - name: Create Release
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: CS2GSISoundTrigger.App.exe
+          files: publish/CS2GSISoundTrigger.App.exe
           body: "CS2 GSI Sound Trigger — 基于 CS2 Game State Integration 的游戏事件音效触发工具。50+ GSI 事件、连杀递进、ZIP 导出导入。VAC Safe。开箱即用。"
