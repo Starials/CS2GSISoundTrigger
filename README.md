@@ -20,35 +20,6 @@
 3. 添加事件→音效映射，点击「启动监听」
 4. 进入 CS2 游戏，音效自动触发
 
-## 开发
-
-```bash
-# 构建
-dotnet build CS2GSISoundTrigger.slnx -c Release
-
-# 发布自包含单文件
-dotnet publish CS2GSISoundTrigger.App/ -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
-```
-
-### 技术栈
-
-| 组件 | 技术 |
-|------|------|
-| 语言 | C# 12 / .NET 8.0 |
-| UI | WPF + MVVM |
-| GSI | CounterStrike2GSI |
-| 音效 | NAudio 2.x |
-| 配置 | JSON |
-
-## 项目结构
-
-```
-CS2GSISoundTrigger.App/   # WPF 桌面应用
-CS2GSISoundTrigger.Core/  # 核心业务逻辑
-docs/                     # 文档
-sounds/                   # 音效文件目录
-```
-
 ## 许可
 
 MIT License
